@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        background-color: rgb(245, 228, 220);
+        width: 400px;
+        height: auto;
+        padding: 20px;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    input {
+        margin-top: 5px;
+        width: 100%;
+        padding: 8px;
+    }
+
+    button {
+        margin-top: 10px;
+        width: 100%;
+        padding: 8px;
+    }
+
+    #error {
+        color: red;
+        margin-bottom: 10px;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <form id="myform">
+            <div>
+                <h2>Registration</h2>
+            </div>
+
+            <div id="error"></div>
+
+            <div>
+                <p>Email:</p>
+                <input type="text" name="myemail" required>
+            </div>
+            <div>
+                <p>Password:</p>
+                <input type="password" name="password" required>
+            </div>
+            <div>
+                <p>Repeat:</p>
+                <input type="password" name="repeat" required>
+            </div>
+            <div>
+                <button type="submit">Sign in</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const my_form = document.getElementById('myform')
+        const my_email = my_form.elements['myemail']
+        const my_password = my_form.elements['password']
+        const my_repeat = my_form.elements['repeat']
+        const error = document.getElementById('error')
+
+        function checkRegExp() {
+            let email_pattern = new RegExp("^[a-zA-Z0-9._-]{3,}@[a-zA-Z0-9._-]+\\.[a-zA-Z]{2,}$");
+            let pass_pattern = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,}$");
+
+            let final_error = "";
+
+            if (my_email.value !== "" && !email_pattern.test(my_email.value)) {
+                final_error += "Wrong email address<br>";
+            }
+
+            if (my_password.value !== "" && !pass_pattern.test(my_password.value)) {
+                final_error += "Weak password<br>";
+            }
+
+            if (my_repeat.value !== "" && my_repeat.value !== my_password.value) {
+                final_error += "Passwords must match<br>";
+            }
+
+            error.innerHTML = final_error;
+        }
+
+        my_email.onkeyup = checkRegExp;
+        my_password.onkeyup = checkRegExp;
+        my_repeat.onkeyup = checkRegExp;
+
+        my_form.onsubmit = (event) => {
+            event.preventDefault();
+
+            let email_pattern = new RegExp("^[a-zA-Z0-9._-]{3,}@[a-zA-Z0-9._-]+\\.[a-zA-Z]{2,}$");
+            let pass_pattern = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,}$");
+
+            if (email_pattern.test(my_email.value) &&
+                pass_pattern.test(my_password.value) &&
+                my_repeat.value === my_password.value) {
+                alert("You signed in");
+            } else {
+                checkRegExp();
+            }
+        }
+    </script>
+</body>
+
+</html>
